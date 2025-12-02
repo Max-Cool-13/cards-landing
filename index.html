@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Зарубежная карта для сервисов и путешествий</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        :root {
+            --bg-main: #f5f5f7;
+            --bg-card: #ffffff;
+            --text-main: #222222;
+            --text-muted: #666666;
+            --border-soft: #e0e0e0;
+            --accent: #3a3a3a;
+            --accent-soft: #eeeeee;
+            --shadow-soft: 0 18px 40px rgba(0,0,0,0.08);
+            --radius-lg: 18px;
+            --radius-xl: 26px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top left, #ffffff 0, #f5f5f7 45%, #ebebef 100%);
+            color: var(--text-main);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Layout */
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 28px 18px 0;
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 18px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #555;
+        }
+
+        .logo span {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #ffffffaa;
+            border: 1px solid #dddddd;
+            margin-right: 6px;
+        }
+
+        .hero {
+            max-width: 1100px;
+            margin: 12px auto 0;
+            padding: 32px 18px 12px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+            gap: 32px;
+            align-items: center;
+        }
+
+        @media (max-width: 860px) {
+            .hero {
+                grid-template-columns: minmax(0, 1fr);
+                padding-top: 12px;
+            }
+        }
+
+        .hero-title {
+            font-size: clamp(30px, 4vw, 40px);
+            line-height: 1.1;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 14px;
+        }
+
+        .hero-highlight {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(0,0,0,0.03);
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 14px;
+        }
+
+        .hero-highlight-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #7d7d7d;
+        }
+
+        .hero-subtitle {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            max-width: 480px;
+            margin-bottom: 22px;
+        }
+
+        .hero-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 24px;
+        }
+
+        .hero-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .hero-list-bullet {
+            width: 18px;
+            height: 18px;
+            border-radius: 8px;
+            background: var(--accent-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            padding: 14px 22px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+        }
+
+        .btn-primary span.icon {
+            font-size: 17px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.28);
+            opacity: 0.96;
+        }
+
+        .btn-ghost {
+            font-size: 14px;
+            color: #555;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-ghost span.icon {
+            font-size: 15px;
+        }
+
+        .hero-note {
+            font-size: 13px;
+            color: #222;
+            margin-top: 10px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+        }
+
+        /* Hero card illustration */
+        .hero-card-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-card {
+            width: 100%;
+            max-width: 420px;
+            background: linear-gradient(135deg, #3d3d3d, #101010);
+            border-radius: var(--radius-xl);
+            padding: 22px 22px 20px;
+            color: #f5f5f5;
+            position: relative;
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+        }
+
+        .hero-card-globe {
+            position: absolute;
+            left: -10%;
+            top: -5%;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.18);
+            opacity: 0.32;
+        }
+
+        .hero-card-globe::before,
+        .hero-card-globe::after {
+            content: "";
+            position: absolute;
+            inset: 12%;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.14);
+        }
+
+        .hero-card-logo {
+            position: relative;
+            display: flex;
+            justify-content: flex-end;
+            gap: 6px;
+            margin-bottom: 40px;
+        }
+
+        .hero-card-logo-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.9);
+        }
+
+        .hero-card-chip {
+            position: relative;
+            width: 48px;
+            height: 34px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #b1b1b1, #fdfdfd);
+            margin-bottom: 26px;
+        }
+
+        .hero-card-chip::before,
+        .hero-card-chip::after {
+            content: "";
+            position: absolute;
+            inset: 7px;
+            border-radius: 6px;
+            border: 1px solid rgba(0,0,0,0.15);
+        }
+
+        .hero-card-number {
+            position: relative;
+            letter-spacing: 0.2em;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .hero-card-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        .hero-card-label {
+            opacity: 0.6;
+            margin-bottom: 4px;
+        }
+
+        .hero-card-value {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .hero-card-tag {
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.08);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        /* Sections */
+        .section {
+            max-width: 1100px;
+            margin: 18px auto 0;
+            padding: 24px 18px 8px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        @media (max-width: 860px) {
+            .grid-3, .grid-2 {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 18px 18px 16px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-soft);
+        }
+
+        .card-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #888;
+            letter-spacing: 0.16em;
+            margin-bottom: 6px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .card-text {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .pill {
+            font-size: 11px;
+            padding: 4px 9px;
+            background: var(--accent-soft);
+            border-radius: 999px;
+            color: #555;
+        }
+
+        .steps-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .steps-list li {
+            display: flex;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px dashed #dddddd;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .steps-list li:last-child {
+            border-bottom: none;
+        }
+
+        .steps-num {
+            width: 22px;
+            height: 22px;
+            border-radius: 999px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: #777;
+        }
+
+        .badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #6b6b6b;
+        }
+
+        /* Footer CTA */
+        .footer-cta {
+            max-width: 1100px;
+            margin: 24px auto 26px;
+            padding: 0 18px 24px;
+        }
+
+        .footer-box {
+            background: #111111;
+            color: #f3f3f3;
+            border-radius: 26px;
+            padding: 22px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+        }
+
+        .footer-box-main {
+            max-width: 560px;
+        }
+
+        .footer-box-title {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .footer-box-text {
+            font-size: 13px;
+            color: #d0d0d0;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 11px;
+            color: #888;
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        /* Travel hint strip */
+        .travel-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: #555;
+        }
+
+        .travel-tag {
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: rgba(0,0,0,0.04);
+        }
+
+        .list-clean {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .list-clean li {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+    <!-- Header + Hero -->
+    <header>
+        <div class="logo">
+            <span>Card</span> Global Access
+        </div>
+    </header>
+
+    <section class="hero">
+        <div>
+            <div class="hero-highlight">
+                <div class="hero-highlight-dot"></div>
+                Оплата сервисов и поездки — одной картой
+            </div>
+
+            <h1 class="hero-title">
+                Зарубежная карта<br>для сервисов и путешествий
+            </h1>
+
+            <p class="hero-subtitle">
+                Оплачиваете подписки, товары за рубежом и отели, а также получаете доход и зарплату на одну карту.
+            </p>
+
+            <ul class="hero-list">
+                <li>
+                    <div class="hero-list-bullet">✓</div>
+                    <div>Оплата сервисов и подписок, зарубежных магазинов и онлайн-платежей.</div>
+                </li>
+                <li>
+                    <div class="hero-list-bullet">✈</div>
+                    <div>Бронирование отелей, билетов и проживания в поездках.</div>
+                </li>
+                <li>
+                    <div class="hero-list-bullet">$</div>
+                    <div>Хранение средств в валюте и входящие SWIFT-переводы.</div>
+                </li>
+                <li>
+                    <div class="hero-list-bullet">📈</div>
+                    <div>Покупка иностранных ценных бумаг через зарубежные брокерские сервисы.</div>
+                </li>
+            </ul>
+
+            <div class="hero-cta-row">
+                <a href="https://t.me/card_for_russians_bot" target="_blank" class="btn-primary">
+                    <span class="icon">💬</span>
+                    <span>Перейти в Telegram-бота</span>
+                </a>
+                <a href="https://t.me/cards_for_russians" target="_blank" class="btn-ghost">
+                    <span class="icon">➜</span>
+                    <span>Задать вопрос менеджеру</span>
+                </a>
+            </div>
+
+            <div class="hero-note">
+                <span>⏱</span>
+                <span>Подбор карты — 1–2 минуты, заявка сразу у менеджера. Все процессы — дистанционно.</span>
+            </div>
+        </div>
+
+        <div class="hero-card-wrapper">
+            <div class="hero-card">
+                <div class="hero-card-globe"></div>
+
+                <div class="hero-card-logo">
+                    <div class="hero-card-logo-dot"></div>
+                    <div class="hero-card-logo-dot"></div>
+                    <div class="hero-card-logo-dot"></div>
+                </div>
+
+                <div class="hero-card-chip"></div>
+
+                <div class="hero-card-number">
+                    •••• 4729  ••••  88••
+                </div>
+
+                <div class="hero-card-row">
+                    <div>
+                        <div class="hero-card-label">Card Holder</div>
+                        <div class="hero-card-value">Travel &amp; Online</div>
+                    </div>
+                    <div>
+                        <div class="hero-card-label">Valid Thru</div>
+                        <div class="hero-card-value">05 / 30</div>
+                    </div>
+                    <div class="hero-card-tag">
+                        Global Access
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Что даёт карта -->
+    <section class="section">
+        <div class="section-header">
+            <div class="section-title">Что даёт вам карта</div>
+            <div class="section-subtitle">Основные сценарии, под которые её оформляют</div>
+        </div>
+
+        <div class="grid grid-2">
+            <div class="card">
+                <div class="card-label">Онлайн-сервисы</div>
+                <div class="card-title">Подписки, покупки и доход</div>
+                <div class="card-text">
+                    Оплата популярных сервисов и подписок, заказ товаров на зарубежных площадках
+                    и получение зарплаты или гонораров от иностранных компаний на ту же карту.
+                </div>
+                <div class="pill-row">
+                    <span class="pill">подписки</span>
+                    <span class="pill">онлайн-магазины</span>
+                    <span class="pill">зарплата и гонорары</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-label">Путешествия</div>
+                <div class="card-title">Спокойная бронь проживания</div>
+                <div class="card-text">
+                    Бронируйте отели и апартаменты, оплачивайте проживание и депозиты при заселении.
+                    Кредитный BIN карты помогает корректно проходить удержания и блокировки со стороны отелей.
+                </div>
+                <div class="pill-row">
+                    <span class="pill">бронь отелей</span>
+                    <span class="pill">депозиты</span>
+                    <span class="pill">заселение без стресса</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top:16px;">
+            <div class="card">
+                <div class="card-label">Финансы</div>
+                <div class="card-title">Валюта и SWIFT</div>
+                <div class="card-text">
+                    Валютные счета и входящие SWIFT-переводы в популярных валютах (дирхамы, сомы, тенге, рубли).
+                    Карту можно удобно пополнять через СБП и российские банки.
+                </div>
+                <div class="pill-row">
+                    <span class="pill">SWIFT</span>
+                    <span class="pill">валютные счета</span>
+                    <span class="pill">СБП</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-label">Инвестиции</div>
+                <div class="card-title">Иностранные ценные бумаги</div>
+                <div class="card-text">
+                    Карту можно использовать для покупки иностранных ценных бумаг через зарубежные брокерские сервисы
+                    и пополнения инвестиционных счетов за границей.
+                </div>
+                <div class="pill-row">
+                    <span class="pill">акции</span>
+                    <span class="pill">ETF</span>
+                    <span class="pill">брокерские сервисы</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как это работает -->
+    <section class="section">
+        <div class="section-header">
+            <div class="section-title">Как всё происходит</div>
+            <div class="section-subtitle">Короткий путь от заявки до карты</div>
+        </div>
+
+        <div class="grid grid-2">
+            <div class="card">
+                <div class="card-label">3 шага</div>
+                <div class="card-title">Подбор и выпуск карты</div>
+                <ul class="steps-list">
+                    <li>
+                        <div class="steps-num">1</div>
+                        <div>
+                            <b>Запускаете Telegram-бота.</b><br>
+                            Отвечаете на несколько простых вопросов: для чего нужна карта и какой у вас оборот.
+                        </div>
+                    </li>
+                    <li>
+                        <div class="steps-num">2</div>
+                        <div>
+                            <b>Получаете базовый вариант.</b><br>
+                            Бот предлагает подходящий тип карты, а заявка автоматически улетает менеджеру.
+                        </div>
+                    </li>
+                    <li>
+                        <div class="steps-num">3</div>
+                        <div>
+                            <b>Удалённый выпуск и доставка.</b><br>
+                            Карта выпускается дистанционно за 3–5 дней, без доверенности. Доставка пластика по РФ
+                            СДЭКом включена в стоимость.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-label">Комфорт в использовании</div>
+                <div class="card-title">Пополнения и платежи</div>
+                <div class="card-text">
+                    Карту можно моментально пополнять с любых банков РФ по СБП, добавить в Google&nbsp;Pay
+                    и использовать в поездках. Входящие SWIFT-переводы в разных валютах позволяют удобно
+                    получать средства и распоряжаться ими под свои задачи — от поездок до инвестиций.
+                </div>
+                <div class="travel-strip">
+                    <span class="travel-tag">СБП-пополнения</span>
+                    <span class="travel-tag">Google Pay</span>
+                    <span class="travel-tag">SWIFT в разных валютах</span>
+                </div>
+                <div style="margin-top:14px;" class="badge">
+                    <div class="badge-dot"></div>
+                    <div>Один инструмент — для жизни, работы, инвестиций и путешествий.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Гарантии и условия -->
+    <section class="section">
+        <div class="section-header">
+            <div class="section-title">Гарантии и условия</div>
+            <div class="section-subtitle">Кратко о важном перед оформлением</div>
+        </div>
+
+        <div class="grid grid-2">
+            <div class="card">
+                <div class="card-label">Формат работы</div>
+                <div class="card-title">Дистанционно и прозрачно</div>
+                <ul class="list-clean">
+                    <li>• Все этапы — в онлайн-формате, без личного визита.</li>
+                    <li>• Уточнение условий и тарифов — в диалоге с менеджером.</li>
+                    <li>• Вы сами выбираете удобный сценарий использования карты.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-label">Безопасность</div>
+                <div class="card-title">Если что-то пошло не по плану</div>
+                <ul class="list-clean">
+                    <li>• Доставка пластиковой карты по РФ осуществляется СДЭКом.</li>
+                    <li>• В случае недоставки карты предусмотрен полный возврат средств.</li>
+                    <li>• Детали по возврату и срокам вы уточняете у менеджера до оплаты.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA footer -->
+    <section class="footer-cta">
+        <div class="footer-box">
+            <div class="footer-box-main">
+                <div class="footer-box-title">Готовы перестать упираться в ограничения?</div>
+                <div class="footer-box-text">
+                    Откройте Telegram-бота, пройдите мини-опрос и получите персональный вариант карты
+                    для сервисов, доходов, инвестиций и путешествий. Все процессы проводятся дистанционно,
+                    а при недоставке карты предусмотрен полный возврат средств.
+                </div>
+            </div>
+            <div>
+                <a href="https://t.me/card_for_russians_bot" target="_blank" class="btn-primary" style="background:#f5f5f5;color:#111;box-shadow:0 12px 30px rgba(0,0,0,0.35);">
+                    <span class="icon">🚀</span>
+                    <span>Запустить бота в Telegram</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            Информация на странице носит ознакомительный характер. Конкретные условия и тарифы вы уточняете у менеджера.<br>
+            Данное предложение не является публичной офертой.
+        </div>
+    </section>
+
+</div>
+</body>
+</html>
